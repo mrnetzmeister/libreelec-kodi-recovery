@@ -1,0 +1,15 @@
+[Unit]
+Description=Kodi response monitor
+After=basic.target
+
+[Service]
+ExecStart=/usr/bin/python3 -B /storage/.config/kodi-health.py
+Restart=on-failure
+RestartSec=30s
+Nice=15
+UMask=0077
+NoNewPrivileges=yes
+MemoryMax=48M
+
+[Install]
+WantedBy=multi-user.target
